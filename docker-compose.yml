@@ -1,0 +1,129 @@
+# Chapter 91 — University Knowledge Hub. One command: `docker compose up --build`
+# Services: postgres (pgvector) -> migrate (one-shot) -> control-plane + data-plane -> frontend (nginx)
+# Swagger:  control plane http://localhost:8011/docs   data plane http://localhost:8010/docs
+# UI:       http://localhost:8090   (host ports chosen to avoid clashes with other local stacks)
+name: chapter91-university-kh
+
+x-backend-build: &backend-build
+  build:
+    context: ./backend
+  image: chapter91-backend:latest
+
+x-shared-env: &shared-env
+  ENVIRONMENT: ${ENVIRONMENT:-development}
+  DATABASE_URL: postgresql://${POSTGRES_USER:-kh}:${POSTGRES_PASSWORD:-kh}@postgres:5432/${POSTGRES_DB:-knowledge_hub}
+  IDENTITY_SECRET: ${IDENTITY_SECRET:-change-me}
+  DECISION_SIGNING_KEY: ${DECISION_SIGNING_KEY:-change-me}
+  SERVICE_SECRET: ${SERVICE_SECRET:-change-me}
+  DEMO_IDENTITY_ENABLED: ${DEMO_IDENTITY_ENABLED:-true}
+  EMBEDDING_MODEL_ID: ${EMBEDDING_MODEL_ID:-local-hash-1536}
+  EMBEDDING_DIMENSIONS: "1536"
+  FF_AZURE_EMBEDDINGS_ENABLED: ${FF_AZURE_EMBEDDINGS_ENABLED:-false}
+  FF_AZURE_CHAT_ENABLED: ${FF_AZURE_CHAT_ENABLED:-false}
+  FF_POLICY_CACHE_ENABLED: ${FF_POLICY_CACHE_ENABLED:-true}
+  FF_DEGRADED_MODE_ENABLED: ${FF_DEGRADED_MODE_ENABLED:-true}
+  AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+  AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+  AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-10-21}
+  AZURE_EMBEDDING_DEPLOYMENT: ${AZURE_EMBEDDING_DEPLOYMENT:-text-embedding-3-large}
+  AZURE_CHAT_DEPLOYMENT: ${AZURE_CHAT_DEPLOYMENT:-gpt-4o-mini}
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kh}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kh}
+      POSTGRES_DB: ${POSTGRES_DB:-knowledge_hub}
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kh} -d ${POSTGRES_DB:-knowledge_hub}"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    <<: *backend-build
+    command: ["python", "-m", "app.db.migrate"]
+    environment:
+      <<: *shared-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  control-plane:
+    <<: *backend-build
+    command: ["uvicorn", "app.control_plane.api:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      <<: *shared-env
+      SERVICE_NAME: control-plane
+      DECISION_TTL_SECONDS: ${DECISION_TTL_SECONDS:-300}
+      HIGH_RISK_TTL_SECONDS: ${HIGH_RISK_TTL_SECONDS:-60}
+    ports:
+      - "8011:8001"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  data-plane:
+    <<: *backend-build
+    command: ["uvicorn", "app.data_plane.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      <<: *shared-env
+      SERVICE_NAME: data-plane
+      CONTROL_PLANE_URL: http://control-plane:8001
+      CONTROL_PLANE_TIMEOUT_SECONDS: ${CONTROL_PLANE_TIMEOUT_SECONDS:-0.5}
+      CACHE_MAX_ENTRIES: ${CACHE_MAX_ENTRIES:-1000}
+      CACHE_FRESH_SECONDS: ${CACHE_FRESH_SECONDS:-30}
+      CACHE_MAX_STALENESS_SECONDS: ${CACHE_MAX_STALENESS_SECONDS:-120}
+      INGEST_ON_START: ${INGEST_ON_START:-true}
+    ports:
+      - "8010:8000"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8090:80"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      data-plane:
+        condition: service_healthy
+
+  # Test runner. Unit tests always; live end-to-end tests run when the stack is up.
+  # Run with: docker compose --profile test run --rm tests
+  tests:
+    <<: *backend-build
+    profiles: ["test"]
+    command: ["pytest", "-q"]
+    environment:
+      <<: *shared-env
+      CONTROL_PLANE_URL: http://control-plane:8001
+      DATA_PLANE_URL: http://data-plane:8000
+      LIVE_STACK: "1"
+    depends_on:
+      control-plane:
+        condition: service_healthy
+      data-plane:
+        condition: service_healthy
+
+volumes:
+  pgdata:

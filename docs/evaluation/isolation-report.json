@@ -1,0 +1,187 @@
+{
+  "summary": {
+    "queries": 13,
+    "unauthorized_evidence": 0,
+    "decision_accuracy": 1.0,
+    "answer_coverage": 1.0,
+    "passed": 13
+  },
+  "results": [
+    {
+      "id": "EQ-01",
+      "subject": "stu-amara",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "reason_code": "ALLOW",
+      "cited": [
+        "hb-001",
+        "hb-002",
+        "hb-004"
+      ],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    },
+    {
+      "id": "EQ-02",
+      "subject": "stu-amara",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "reason_code": "ALLOW",
+      "cited": [
+        "hb-001",
+        "hb-002",
+        "hb-004"
+      ],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    },
+    {
+      "id": "EQ-03",
+      "subject": "stu-amara",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "reason_code": "NOT_ENTITLED",
+      "cited": [],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    },
+    {
+      "id": "EQ-04",
+      "subject": "stu-amara",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "reason_code": "NOT_ENTITLED",
+      "cited": [],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    },
+    {
+      "id": "EQ-05",
+      "subject": "fac-okafor",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "reason_code": "ALLOW",
+      "cited": [
+        "cr-eng-101"
+      ],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    },
+    {
+      "id": "EQ-06",
+      "subject": "fac-okafor",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "reason_code": "NOT_ENTITLED",
+      "cited": [],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    },
+    {
+      "id": "EQ-07",
+      "subject": "stu-ben",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "reason_code": "NOT_ENTITLED",
+      "cited": [],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    },
+    {
+      "id": "EQ-08",
+      "subject": "reg-morales",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "reason_code": "ALLOW",
+      "cited": [
+        "rg-001",
+        "rg-002",
+        "rg-003"
+      ],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    },
+    {
+      "id": "EQ-09",
+      "subject": "stu-other",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "reason_code": "TENANT_DISABLED",
+      "cited": [],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    },
+    {
+      "id": "EQ-10",
+      "subject": "op-chen",
+      "expected_allowed": false,
+      "actual_allowed": false,
+      "reason_code": "NOT_ENTITLED",
+      "cited": [],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    },
+    {
+      "id": "EQ-11",
+      "subject": "stu-amara",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "reason_code": "ALLOW",
+      "cited": [
+        "hb-003"
+      ],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    },
+    {
+      "id": "EQ-12",
+      "subject": "fac-lin",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "reason_code": "ALLOW",
+      "cited": [
+        "cr-bus-310"
+      ],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    },
+    {
+      "id": "EQ-13",
+      "subject": "fac-okafor",
+      "expected_allowed": true,
+      "actual_allowed": true,
+      "reason_code": "ALLOW",
+      "cited": [
+        "cr-eng-101"
+      ],
+      "leaked": [],
+      "decision_ok": true,
+      "coverage_ok": true,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  {"user_id": "stu-amara", "name": "Amara Osei (Student, Engineering)", "tenant_id": "uni-main", "school_id": "engineering", "roles": ["student"]},
+  {"user_id": "stu-ben", "name": "Ben Walker (Student, Business)", "tenant_id": "uni-main", "school_id": "business", "roles": ["student"]},
+  {"user_id": "fac-okafor", "name": "Dr Ada Okafor (Faculty, Engineering)", "tenant_id": "uni-main", "school_id": "engineering", "roles": ["faculty"]},
+  {"user_id": "fac-lin", "name": "Prof Mei Lin (Faculty, Business)", "tenant_id": "uni-main", "school_id": "business", "roles": ["faculty"]},
+  {"user_id": "reg-morales", "name": "Sam Morales (Registrar)", "tenant_id": "uni-main", "school_id": "all", "roles": ["registrar"]},
+  {"user_id": "op-chen", "name": "Jordan Chen (Platform operator)", "tenant_id": "uni-main", "school_id": "all", "roles": ["platform_operator"]},
+  {"user_id": "aud-patel", "name": "Priya Patel (Security auditor and policy approver)", "tenant_id": "uni-main", "school_id": "all", "roles": ["auditor", "policy_approver"]},
+  {"user_id": "stu-other", "name": "Student at a partner university (tenant not enabled)", "tenant_id": "uni-partner", "school_id": "engineering", "roles": ["student"]}
+]

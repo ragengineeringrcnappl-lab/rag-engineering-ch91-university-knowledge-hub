@@ -1,0 +1,63 @@
+{
+  "version": "2026.12.1-r1",
+  "ttl_seconds": 300,
+  "classification_risk": {
+    "public": "low",
+    "internal": "low",
+    "faculty": "high",
+    "registrar": "high"
+  },
+  "tenants": {
+    "uni-main": {"enabled": true, "name": "Northbridge University"}
+  },
+  "roles": {
+    "student": {
+      "classifications": ["public", "internal"],
+      "retrievers": ["handbook_index"],
+      "models": ["extractive-local", "gpt-4o-mini"],
+      "max_input_tokens": 1500,
+      "max_output_tokens": 300,
+      "max_cost": 0.01
+    },
+    "faculty": {
+      "classifications": ["public", "internal", "faculty"],
+      "retrievers": ["handbook_index", "course_index"],
+      "models": ["extractive-local", "gpt-4o-mini"],
+      "max_input_tokens": 3000,
+      "max_output_tokens": 500,
+      "max_cost": 0.02
+    },
+    "registrar": {
+      "classifications": ["public", "internal", "registrar"],
+      "retrievers": ["handbook_index", "registrar_index"],
+      "models": ["extractive-local", "gpt-4o-mini"],
+      "max_input_tokens": 3000,
+      "max_output_tokens": 500,
+      "max_cost": 0.02
+    },
+    "platform_operator": {
+      "classifications": [],
+      "retrievers": [],
+      "models": [],
+      "max_input_tokens": 1,
+      "max_output_tokens": 1,
+      "max_cost": 0
+    },
+    "auditor": {
+      "classifications": [],
+      "retrievers": [],
+      "models": [],
+      "max_input_tokens": 1,
+      "max_output_tokens": 1,
+      "max_cost": 0
+    },
+    "policy_approver": {
+      "classifications": [],
+      "retrievers": [],
+      "models": [],
+      "max_input_tokens": 1,
+      "max_output_tokens": 1,
+      "max_cost": 0
+    }
+  }
+}

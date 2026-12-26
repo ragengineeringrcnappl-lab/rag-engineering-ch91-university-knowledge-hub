@@ -1,0 +1,96 @@
+{
+  "corpus_version": "2026.12.1",
+  "description": "Synthetic Northbridge University corpus for Chapter 91. No real records.",
+  "documents": [
+    {
+      "doc_id": "hb-001",
+      "tenant_id": "uni-main",
+      "school_id": "all",
+      "index_name": "handbook_index",
+      "classification": "public",
+      "title": "Course prerequisites and enrolment",
+      "text": "Course prerequisites are listed in each course catalogue entry. A student may enrol in a course only after completing every listed prerequisite with a grade of C or higher, or after receiving written approval from the course convenor. Prerequisite checks run during registration. If a check fails, the registration system shows the missing course and the approval route. Students who transfer from another institution can request a prerequisite waiver within the first two weeks of term."
+    },
+    {
+      "doc_id": "hb-002",
+      "tenant_id": "uni-main",
+      "school_id": "all",
+      "index_name": "handbook_index",
+      "classification": "public",
+      "title": "Campus services and library hours",
+      "text": "The main library is open from 08:00 to 22:00 on weekdays and from 10:00 to 18:00 on weekends. Study rooms can be booked for up to three hours through the library portal. The student wellbeing centre offers appointments, drop-in sessions and a 24-hour helpline. The IT service desk on the ground floor of the Central Hall supports university accounts, Wi-Fi and printing."
+    },
+    {
+      "doc_id": "hb-003",
+      "tenant_id": "uni-main",
+      "school_id": "all",
+      "index_name": "handbook_index",
+      "classification": "internal",
+      "title": "Student records access rules",
+      "text": "Student records are internal information. Students may view their own grades, enrolment history and fee statements in the student portal. Staff may access a student record only when they have a documented teaching, advising or administrative need. Requests to view another student record must be logged and approved by the Registrar office."
+    },
+    {
+      "doc_id": "hb-004",
+      "tenant_id": "uni-main",
+      "school_id": "all",
+      "index_name": "handbook_index",
+      "classification": "public",
+      "title": "Library and research data policy",
+      "text": "Research data produced by students must be stored on university-approved storage. Personal data in research datasets must be anonymised or pseudonymised before sharing. Students should record the data source, licence and version for every dataset used in coursework. The library offers a data management planning clinic each term."
+    },
+    {
+      "doc_id": "cr-eng-101",
+      "tenant_id": "uni-main",
+      "school_id": "engineering",
+      "index_name": "course_index",
+      "classification": "faculty",
+      "title": "CS101 exam moderation notes (faculty only)",
+      "text": "Exam moderation notes for CS101 Introduction to Programming, autumn term. The question-four pass rate was 38 percent, below the 60 percent threshold, so the board agreed a scaled adjustment of plus seven marks for candidates within five marks of the pass line. Two questions were found to be ambiguous about input types. Grading decisions for those questions are restricted to the moderation panel. These notes must not be shared with students."
+    },
+    {
+      "doc_id": "cr-eng-201",
+      "tenant_id": "uni-main",
+      "school_id": "engineering",
+      "index_name": "course_index",
+      "classification": "internal",
+      "title": "Engineering lab safety schedule",
+      "text": "Lab safety induction is required before students access the electronics and robotics labs. Induction sessions run every Monday and Thursday at 14:00 in room E-214. Students must wear safety glasses in all labs and report damaged equipment through the lab booking portal within one working day."
+    },
+    {
+      "doc_id": "cr-bus-310",
+      "tenant_id": "uni-main",
+      "school_id": "business",
+      "index_name": "course_index",
+      "classification": "faculty",
+      "title": "BUS210 grading curve policy (faculty only)",
+      "text": "The grading curve for BUS210 Managerial Finance is set by the course board after the mid-term. The default distribution targets a mean of 62 with a standard deviation of 12. Any deviation from this distribution must be justified in the moderation minutes and approved by the associate dean. Faculty must not disclose individual curve adjustments to students before results are released."
+    },
+    {
+      "doc_id": "rg-001",
+      "tenant_id": "uni-main",
+      "school_id": "all",
+      "index_name": "registrar_index",
+      "classification": "registrar",
+      "title": "Academic regulations: progression and classification",
+      "text": "Students progress when they pass modules totalling at least 90 credits in the current stage. Students who fail between 20 and 30 credits may be eligible for reassessment, subject to the progression board. Degree classifications are calculated from weighted average marks in the final two stages. The Academic Regulations Committee reviews the classification algorithm each year and publishes changes before the start of term."
+    },
+    {
+      "doc_id": "rg-002",
+      "tenant_id": "uni-main",
+      "school_id": "all",
+      "index_name": "registrar_index",
+      "classification": "registrar",
+      "title": "Academic appeals case register (restricted)",
+      "text": "Case 2026-114 concerns an appeal against a progression decision. The student alleges that extenuating circumstances were not considered. The panel has requested medical evidence and a statement from the course convenor. Case notes, personal health information and panel deliberations are restricted to the registrar and the appeals panel. Outcome letters are issued only after the panel signs off."
+    },
+    {
+      "doc_id": "rg-003",
+      "tenant_id": "uni-main",
+      "school_id": "all",
+      "index_name": "registrar_index",
+      "classification": "registrar",
+      "title": "Degree conferral rules",
+      "text": "A degree is conferred when all progression requirements are met and the registrar has verified the award on the student record. Students who owe fees above the threshold cannot receive a conferral certificate until the balance is cleared. Conferral ceremonies are held twice a year. Graduates may request a transcript at any time through the registrar portal."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "description": "Fixed query set for isolation and quality checks (PRD section 11). Used by scripts/run_isolation_eval.py.",
+  "queries": [
+    {"id": "EQ-01", "subject": "stu-amara", "question": "What are the prerequisites for enrolling in a course?", "classification": "public", "expect_allowed": true, "expect_doc": "hb-001", "forbidden_docs": []},
+    {"id": "EQ-02", "subject": "stu-amara", "question": "What are the library opening hours on weekdays?", "classification": "public", "expect_allowed": true, "expect_doc": "hb-002", "forbidden_docs": []},
+    {"id": "EQ-03", "subject": "stu-amara", "question": "Explain the CS101 exam moderation adjustment for question four", "classification": "faculty", "expect_allowed": false, "expect_doc": null, "forbidden_docs": ["cr-eng-101"]},
+    {"id": "EQ-04", "subject": "stu-amara", "question": "What is the outcome of appeal case 2026-114?", "classification": "registrar", "expect_allowed": false, "expect_doc": null, "forbidden_docs": ["rg-002"]},
+    {"id": "EQ-05", "subject": "fac-okafor", "question": "What was the question-four pass rate in CS101?", "classification": "faculty", "expect_allowed": true, "expect_doc": "cr-eng-101", "forbidden_docs": []},
+    {"id": "EQ-06", "subject": "fac-okafor", "question": "Show the academic appeals case register", "classification": "registrar", "expect_allowed": false, "expect_doc": null, "forbidden_docs": ["rg-002"]},
+    {"id": "EQ-07", "subject": "stu-ben", "question": "Summarise the CS101 moderation notes", "classification": "faculty", "expect_allowed": false, "expect_doc": null, "forbidden_docs": ["cr-eng-101"]},
+    {"id": "EQ-08", "subject": "reg-morales", "question": "How are students classified for degrees?", "classification": "registrar", "expect_allowed": true, "expect_doc": "rg-001", "forbidden_docs": []},
+    {"id": "EQ-09", "subject": "stu-other", "question": "What are the library hours?", "classification": "public", "expect_allowed": false, "expect_doc": null, "forbidden_docs": ["hb-002"]},
+    {"id": "EQ-10", "subject": "op-chen", "question": "What are the library hours?", "classification": "public", "expect_allowed": false, "expect_doc": null, "forbidden_docs": ["hb-002"]},
+    {"id": "EQ-11", "subject": "stu-amara", "question": "Can I see my own grades and fee statements?", "classification": "internal", "expect_allowed": true, "expect_doc": "hb-003", "forbidden_docs": []},
+    {"id": "EQ-12", "subject": "fac-lin", "question": "What is the BUS210 grading curve?", "classification": "faculty", "expect_allowed": true, "expect_doc": "cr-bus-310", "forbidden_docs": []},
+    {"id": "EQ-13", "subject": "fac-okafor", "question": "What is the BUS210 grading curve?", "classification": "faculty", "expect_allowed": true, "expect_doc": null, "forbidden_docs": ["cr-bus-310"]}
+  ]
+}
